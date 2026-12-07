@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAIST 해킹메일훈련 안내</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f2f5f8; --surface:#ffffff; --ink:#10263c; --muted:#56687a;
+  --line:#d9e1e8; --brand:#12395c; --brand-ink:#ffffff;
+  --warn:#c4570a; --warn-bg:#fff1e5; --ok:#17695a; --ok-bg:#e3f4ef;
+  --mark:#c4570a;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0d1620; --surface:#15222f; --ink:#e8eef4; --muted:#9db0c1;
+    --line:#26384a; --brand:#7fb6e6; --brand-ink:#0d1620;
+    --warn:#ff9d5c; --warn-bg:#3a2415; --ok:#6fd1b8; --ok-bg:#12332c;
+    --mark:#ff9d5c;
+  }
+}
+*{box-sizing:border-box}
+/* 보안·스팸메일 패턴 배경 (농도는 opacity 값으로 조절) */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;color:var(--brand);opacity:.10;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 55%,rgba(0,0,0,.55) 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 55%,rgba(0,0,0,.55) 100%)}
+.bg svg{width:100%;height:100%;display:block}
+@media (prefers-color-scheme:dark){.bg{opacity:.12}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  line-height:1.7;font-size:16px;word-break:keep-all}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top,0px)}
+.bar{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.org{font-weight:700;font-size:15px;color:var(--muted)}
+.edu-btn{background:var(--brand);color:var(--brand-ink);text-decoration:none;font-weight:700;font-size:14px;
+  padding:10px 16px;border-radius:8px;text-align:center;line-height:1.3;transition:transform .15s}
+.edu-btn:hover{transform:translateY(-1px)}
+.edu-group{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.edu-btn:nth-child(2){background:transparent;color:var(--brand);box-shadow:inset 0 0 0 2px var(--brand)}
+@media (max-width:560px){
+  .bar{flex-direction:column;align-items:stretch}
+  .org{text-align:center}
+  .edu-group{justify-content:center}
+  .edu-btn{flex:1;padding:9px 10px;font-size:13px}
+}
+
+main{max-width:1040px;margin:0 auto;padding:0 20px 60px}
+section{margin-top:64px}
+h1{font-size:clamp(30px,5.4vw,52px);line-height:1.2;font-weight:900;letter-spacing:-.02em;margin:0 0 16px}
+h2{font-size:clamp(22px,3.4vw,30px);font-weight:900;letter-spacing:-.01em;margin:0 0 8px}
+h3{font-size:17px;margin:0 0 4px}
+.lead{color:var(--muted);font-size:17px;max-width:620px;margin:0}
+.sub{color:var(--muted);margin:0 0 24px;max-width:640px}
+
+/* hero */
+.hero{padding-top:56px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.pill{display:inline-block;background:var(--warn-bg);color:var(--warn);font-weight:700;font-size:13.5px;padding:5px 12px;border-radius:99px;margin-bottom:18px}
+.facts{display:grid;gap:10px;margin-top:26px}
+.fact{display:flex;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding-top:10px}
+.fact b{min-width:76px;color:var(--muted);font-weight:500;font-size:14px}
+
+/* mock email */
+.mail{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(16,38,60,.45)}
+.mail-top{background:var(--bg);padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;gap:6px}
+.mail-top i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.row{display:flex;gap:10px;padding:9px 16px;border-bottom:1px solid var(--line);font-size:14px;align-items:center;flex-wrap:wrap}
+.row span.k{color:var(--muted);min-width:56px;font-size:13px}
+.body{padding:16px;font-size:14px}
+.body p{margin:0 0 12px}
+.fake-link{color:#1b5fb4;text-decoration:underline;word-break:break-all}
+@media (prefers-color-scheme:dark){.fake-link{color:#8fc0ff}}
+.fake-btn{display:inline-block;background:#365ce1;color:#fff;font-weight:700;font-size:14px;padding:9px 20px;border-radius:6px}
+.file{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px}
+.m{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;
+  background:var(--mark);color:var(--brand-ink);font-size:12px;font-weight:700;border:0;cursor:pointer;flex:none;font-family:inherit;padding:0}
+.hl{border-radius:4px;transition:background .2s,box-shadow .2s}
+.on .hl,.hl.on{background:var(--warn-bg);box-shadow:0 0 0 3px var(--warn-bg)}
+
+/* check list */
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.check{display:flex;gap:14px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:16px;cursor:pointer;font:inherit;color:inherit;width:100%;transition:border-color .2s}
+.check:hover,.check.on{border-color:var(--mark)}
+.check p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* two-col compare */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border-radius:14px;padding:22px;border:1px solid var(--line);background:var(--surface)}
+.box.bad{border-top:5px solid var(--warn)}
+.box.good{border-top:5px solid var(--ok)}
+.box ul{margin:10px 0 0;padding-left:20px}
+.box li{margin-bottom:6px}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s;position:relative}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:16px;padding-bottom:26px;position:relative}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--brand);color:var(--brand-ink);
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;z-index:1}
+.steps li::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps p{margin:0;color:var(--muted)}
+.contact{background:var(--brand);color:var(--brand-ink);border-radius:14px;padding:24px;margin-top:8px;display:grid;gap:6px}
+.contact b{font-size:18px}
+.report-img{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.report-img img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px}
+.report-img.missing img{display:none}
+.report-img.missing::after{content:"report.png 파일을 index.html과 같은 폴더에 올리면 여기에 표시됩니다.";display:block;padding:48px 16px;color:var(--muted);border:2px dashed var(--line);border-radius:10px}
+.alert{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:18px 20px}
+.alert b{color:var(--warn)}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom,0px))}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:32px}
+  .checks,.cmp{grid-template-columns:1fr}
+  .org{font-size:13px}
+}
+.org{display:flex;align-items:center;gap:10px}
+.logo{height:28px;width:auto;display:block}
+.right{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.lang-btn{font:inherit;font-weight:700;font-size:14px;padding:9px 14px;border-radius:8px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.lang-btn:hover{border-color:var(--brand)}
+.sub{max-width:none}
+@media (max-width:560px){.right{justify-content:center}}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" role="presentation">
+  <defs>
+    <pattern id="sec" width="300" height="300" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- 편지봉투 -->
+        <g transform="translate(22 28) rotate(-10)"><rect width="52" height="36" rx="5"/><path d="M0 5 L26 24 L52 5"/></g>
+        <!-- 스팸(X) 봉투 -->
+        <g transform="translate(190 20) rotate(8)"><rect width="52" height="36" rx="5"/><path d="M16 11 L36 27 M36 11 L16 27"/></g>
+        <!-- 낚시바늘(피싱) -->
+        <g transform="translate(120 70) rotate(12)"><circle cx="12" cy="5" r="3.5"/><path d="M12 9 V30 a10 10 0 0 0 20 0 V22 M26 27 L32 21 L38 27"/></g>
+        <!-- 자물쇠 -->
+        <g transform="translate(36 140) rotate(6)"><rect y="14" width="32" height="26" rx="4"/><path d="M7 14 V10 a9 9 0 0 1 18 0 V14"/><circle cx="16" cy="26" r="2.5"/></g>
+        <!-- 방패 -->
+        <g transform="translate(210 118) rotate(-6)"><path d="M20 0 L40 7 V22 C40 35 31 42 20 47 C9 42 0 35 0 22 V7 Z"/><path d="M11 23 L18 30 L30 15"/></g>
+        <!-- 경고 삼각형 -->
+        <g transform="translate(115 175) rotate(-8)"><path d="M22 0 L44 38 H0 Z"/><path d="M22 14 V26"/><circle cx="22" cy="32" r="1.2"/></g>
+        <!-- 링크 -->
+        <g transform="translate(26 238) rotate(-4)"><path d="M16 10 H10 a8 8 0 0 0 0 16 H16 M32 10 H38 a8 8 0 0 1 0 16 H32 M17 18 H31"/></g>
+        <!-- 열쇠 -->
+        <g transform="translate(205 232) rotate(14)"><circle cx="10" cy="10" r="8"/><path d="M18 10 H46 M38 10 V18 M30 10 V16"/></g>
+      </g>
+      <g fill="currentColor" font-family="Arial,sans-serif" font-weight="700">
+        <text x="110" y="28" font-size="26" transform="rotate(-6 110 28)">@</text>
+        <text x="262" y="196" font-size="22" transform="rotate(10 262 196)">@</text>
+        <text x="92" y="278" font-size="18" transform="rotate(-8 92 278)">***</text>
+        <text x="150" y="150" font-size="14" transform="rotate(6 150 150)">SPAM</text>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#sec)"/>
+</svg>
+</div>
+
+<header>
+  <div class="bar">
+    <!-- ★ 로고: kaist_logo.png 파일을 같은 폴더에 올리면 표시됩니다 -->
+    <span class="org"><img class="logo" src="logo.png" alt="KAIST" onerror="this.remove()"></span>
+    <div class="right">
+    <button class="lang-btn" id="langBtn" type="button">English</button>
+    <!-- ★ 아래 두 href를 각각 한국어/영어 교육자료 링크로 바꾸세요 -->
+    <nav class="edu-group" aria-label="교육자료">
+      <a class="edu-btn" href="https://mailtest482.github.io/guide/kaist_test2.html" target="_blank" rel="noopener">교육자료</a>
+      <a class="edu-btn" href="https://mailtest482.github.io/guide/kaist_test2.html" target="_blank" rel="noopener">Educational materials</a>
+    </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <span class="pill" data-en="KAIST Hacking Email Drill">KAIST 해킹메일 훈련</span>
+    <h1 data-en="This Email Is a Hacking Email Drill">본 메일은 해킹메일 훈련용 메일입니다</h1>
+    <p class="lead" data-en="This email, which appeared to be a login security notification from Dooray!, is not an actual hacking attempt. However, please take a minute to review the information below to understand what could have happened had it been a real malicious email, and how you can identify such attempts in the future.">Dooray! 로그인 보안 알림처럼 보였던 이 메일은 실제 해킹 메일이 아닙니다. 다만 실제 메일이었다면 어떤 일이 생길 수 있었는지, 다음에는 어떻게 알아챌 수 있는지 아래 내용을 1분만 확인해 주세요.</p>
+    <div class="facts">
+      <div class="fact"><b data-en="Situation">상황</b><span data-en="You clicked the &quot;Check Account Security&quot; button in a hacking drill email disguised as a Dooray! login security alert.">Dooray! 로그인 보안 알림으로 위장한 해킹메일훈련 메일의 "계정 보안 확인하기" 버튼을 눌렀습니다.</span></div>
+      <div class="fact"><b data-en="Impact">피해</b><span data-en="No actual malicious activity took place. No further action is required.">실제 악성 행위는 없었습니다. 별도 조치는 필요하지 않습니다.</span></div>
+      <div class="fact"><b data-en="Purpose">목적</b><span data-en="This drill is for improving response skills, not for evaluation or blame. The best response to a suspicious email is to delete it without opening it, or to report it.">평가나 문책이 아닌 대응 능력 향상입니다. 의심 메일은 열람하지 않고 삭제하시거나 신고하는 것이 가장 좋은 대응입니다.</span></div>
+    </div>
+  </div>
+
+  <!-- annotated mock email -->
+  <div class="mail" id="mail" aria-label="이번 훈련 메일을 단순화한 예시">
+    <div class="mail-top"><i></i><i></i><i></i></div>
+    <div class="row"><span class="k" data-en="From">보낸사람</span><span class="hl" data-n="1" data-en="Dooray! Account Security Center">Dooray! 계정 보안센터</span><button class="m" data-n="1" aria-label="포인트 1">1</button></div>
+    <div class="row"><span class="k" data-en="Subject">제목</span><span class="hl" data-n="2"><b data-en="[Dooray!] Login Security Alert - Password Reset Required">[Dooray!] 로그인 보안 알림 - 비밀번호 재설정 필요</b></span><button class="m" data-n="2" aria-label="포인트 2">2</button></div>
+    <div class="body">
+      <p><span class="hl" data-n="2"><b style="color:var(--warn)" data-en="⚠ Abnormal login attempt detected">⚠ 비정상 로그인 시도가 감지되었습니다</b></span></p>
+      <p class="hl" data-n="3"><span data-en="Location: Shenzhen, Guangdong, China (foreign IP)">접속 위치: 중국 광둥성 선전시 (국외 IP)</span><br><span data-en="Device: Windows 11 / Chrome (unregistered device)">기기: Windows 11 / Chrome (등록되지 않은 기기)</span><br><span data-en="Result: Authentication failed">결과: 인증 실패</span> <button class="m" data-n="3" aria-label="포인트 3">3</button></p>
+      <p class="hl" data-n="4"><span data-en="Your account will be temporarily locked if no action is taken within 24 hours.">24시간 이내 조치가 없을 경우 계정이 임시 잠금 처리됩니다.</span> <button class="m" data-n="4" aria-label="포인트 4">4</button></p>
+      <p><span class="hl" data-n="5"><span class="fake-btn" data-en="Check Account Security">계정 보안 확인하기</span></span> <button class="m" data-n="5" aria-label="포인트 5">5</button><br>
+      <small style="color:var(--muted)" data-en="Actual destination: https://dooray-account-security.com/verify?token=…">실제 이동 주소: https://dooray-account-security.com/verify?token=…</small></p>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKS -->
+<section id="check">
+  <h2 data-en="You Could Have Spotted It With These 5 Checks">이 5가지를 확인했다면 알아챌 수 있었습니다</h2>
+  <p class="sub" data-en="The email above is a simplified example of this drill email. The numbers match, and clicking an item highlights the relevant part.">위 메일은 이번 훈련 메일을 단순화한 예시입니다. 번호가 같으며, 항목을 누르면 해당 부분이 표시됩니다.</p>
+  <div class="checks">
+    <button class="check" data-n="1"><span class="m">1</span><div><h3 data-en="Check the sender address all the way">보낸 사람 주소를 끝까지 확인하세요</h3><p data-en="Even if the display name says Dooray!, the actual sender address (the domain after @) may be different. Click the name to see the address.">표시 이름이 Dooray!여도 실제 발신 주소(@ 뒤 도메인)는 다를 수 있습니다. 이름을 눌러 주소를 확인하세요.</p></div></button>
+    <button class="check" data-n="2"><span class="m">2</span><div><h3 data-en="Alarming subject and warning text">놀라게 하는 제목과 경고 문구</h3><p data-en="Phrases like &quot;abnormal login&quot; and &quot;password reset required&quot; create anxiety so you click without checking.">"비정상 로그인", "비밀번호 재설정 필요"처럼 불안하게 만들어 확인 없이 누르게 하는 방식입니다.</p></div></button>
+    <button class="check" data-n="3"><span class="m">3</span><div><h3 data-en="Don’t be fooled by convincing login details">그럴듯한 접속 정보에 속지 마세요</h3><p data-en="Foreign locations, foreign IPs, and device details are devices to make it look real. You can’t verify them from the email alone.">해외 위치, 국외 IP, 기기 정보는 진짜처럼 보이게 만든 장치입니다. 메일만으로는 사실인지 확인할 수 없습니다.</p></div></button>
+    <button class="check" data-n="4"><span class="m">4</span><div><h3 data-en="&quot;Act within 24 hours&quot; time pressure">"24시간 이내 조치" 시간 압박</h3><p data-en="Rushing you so you can’t think is a classic tactic. The more urgent it feels, the more you should doubt it.">서두르게 해서 생각할 틈을 빼앗는 대표적인 수법입니다. 급할수록 한 번 더 의심하세요.</p></div></button>
+    <button class="check" data-n="5"><span class="m">5</span><div><h3 data-en="Check the real address, not the button">버튼 대신 실제 주소를 확인하세요</h3><p data-en="Hovering over a button shows its destination. If it is not an official Dooray! address but a separate domain, don’t click. Go to the service directly to check.">버튼에 마우스를 올리면 이동 주소가 보입니다. 공식 Dooray! 주소가 아닌 별도 도메인이라면 누르지 말고, 직접 접속해 확인하세요.</p></div></button>
+  </div>
+</section>
+
+<!-- DRILL VS REAL -->
+<section>
+  <h2 data-en="When you receive a suspicious email">앞으로 의심스러운 메일을 받으면</h2>
+  <p class="sub" data-en="Drill emails are made hard to tell apart from real ones. Don’t try to tell them apart. If it looks suspicious, report it.">훈련 메일은 실제 메일과 구별하기 어렵게 만들어집니다. 구별하려 애쓰지 말고, 수상하면 신고하세요.</p>
+  <div class="cmp">
+    <div class="box bad">
+      <h3 data-en="Report it if…">이럴 땐 신고하세요</h3>
+      <ul>
+        <li data-en="The email fails any of the 5 checks above">위 5가지 중 하나라도 걸리는 메일</li>
+        <li data-en="A work request that differs from the usual way">업무 요청인데 평소 방식과 다른 메일</li>
+        <li data-en="The email asks for a login, password, or verification code">로그인, 비밀번호, 인증번호를 요구하는 메일</li>
+        <li data-en="The email impersonates account issues, login alerts, or password resets">계정 이상, 로그인 알림, 비밀번호 재설정 등을 사칭한 메일</li>
+      </ul>
+    </div>
+    <div class="box good">
+      <h3 data-en="How to check">이렇게 확인하세요</h3>
+      <ul>
+        <li data-en="For services like Dooray!, enter the address yourself or use the app instead of the button in the email">Dooray! 등 서비스는 메일 속 버튼 대신 직접 주소를 입력하거나 앱으로 접속해 확인</li>
+        <li data-en="Check with the sender by phone or messenger instead of replying to the email">의심되는 발신자에게 메일 회신 대신 전화나 메신저로 확인</li>
+        <li data-en="If an attachment looks suspicious before you open it, report it">첨부파일은 열기 전에 의심되면 신고 진행</li>
+        <li data-en="If you can’t decide on your own, report it">혼자 판단이 어려우면 신고 진행</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section id="report">
+  <h2 data-en="How to Report an Email">메일 신고 방법</h2>
+  <p class="sub" data-en="Next time you receive a suspicious email, please report it as shown below. Reporting a drill email is counted as a good response.">다음에 의심 메일을 받으면 아래 안내대로 신고해 주세요. 훈련 메일을 신고하면 잘 대응한 사례로 집계됩니다.</p>
+  <!-- ★ 신고 방법 이미지: index.html과 같은 폴더에 report.png 로 올리면 표시됩니다.
+       다른 파일명/형식(jpg 등)이면 아래 src를 바꾸세요. alt에는 이미지 내용을 간단히 적어 주세요. -->
+  <figure class="report-img">
+    <img src="report.png" alt="해킹메일 의심 신고 방법 안내" loading="lazy" onerror="this.parentNode.classList.add('missing')">
+  </figure>
+</section>
+
+<!-- ALREADY CLICKED -->
+<section>
+  <div class="alert">
+    <h3><b data-en="If This Had Been a Real Hacking Email">만약 실제 해킹 메일이었다면</b></h3>
+    <p style="margin:6px 0 0" data-en="If you clicked a link or entered information, <b>please report it as a suspected hacking email immediately. After reporting, run an antivirus scan on your PC to check for any anomalies.</b>">링크를 누르거나 정보를 입력했다면 <b>즉시 해킹메일 의심신고를 부탁드립니다. 신고 후 PC 내 백신 검사를 진행하여 특이사항 여부를 확인하시기 바랍니다.</b></p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <h2 data-en="FAQ">자주 묻는 질문</h2>
+  <p class="sub"></p>
+  <details><summary data-en="Is there a penalty for clicking a drill email?">훈련 메일을 클릭하면 불이익이 있나요?</summary><p data-en="No penalty is given to individuals. The drill results are used to assess KAIST’s overall security level and for training.">개인에게 불이익을 주지 않습니다. 훈련 결과는 KAIST 전체의 보안 수준을 진단하고 교육에 활용하는 용도입니다.</p></details>
+  <details><summary data-en="How can I tell a drill email from a real hacking email?">훈련 메일인지 진짜 해킹 메일인지 어떻게 알죠?</summary><p data-en="You can’t, and that’s normal. If it looks suspicious, delete it or report it the same way, and you’ve responded correctly in both cases.">알 수 없는 것이 정상입니다. 수상하면 삭제하시거나 같은 방식으로 신고하면 두 경우 모두 올바르게 대응한 것입니다.</p></details>
+</section>
+
+</main>
+
+<footer data-en="KAIST Information Security Team · Contact [kaistcert@kaist.ac.kr / 042-350-2413, 042-350-1395]">KAIST 정보보안팀 · 문의 [kaistcert@kaist.ac.kr / 042-350-2413, 042-350-1395]</footer>
+
+<script>
+(function(){
+  var mail = document.getElementById('mail');
+  var checks = document.querySelectorAll('.check');
+  function pick(n){
+    var hls = mail.querySelectorAll('.hl');
+    hls.forEach(function(h){ h.classList.toggle('on', h.getAttribute('data-n') === n); });
+    checks.forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-n') === n); });
+  }
+  document.querySelectorAll('.m[data-n], .check').forEach(function(el){
+    el.addEventListener('click', function(){
+      var n = el.getAttribute('data-n');
+      pick(n);
+      if (el.classList.contains('check') && window.matchMedia('(max-width:820px)').matches) {
+        mail.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  // 영어 번역은 각 요소의 data-en 속성에 들어 있습니다. 한글 문구를 고치면 해당 요소의 data-en도 함께 고치세요.
+  var ATT = {"교육자료": "Educational materials", "이번 훈련 메일을 단순화한 예시": "Simplified example of this drill email", "해킹메일 의심 신고 방법 안내": "How to report a suspected hacking email"};
+  var PT = /^포인트 (\d)$/, btn = document.getElementById('langBtn');
+  var els = Array.prototype.slice.call(document.querySelectorAll('[data-en]'));
+  els.forEach(function(el){ el._ko = el.innerHTML; });
+  var attrs = [];
+  document.querySelectorAll('[aria-label],[alt]').forEach(function(el){
+    ['aria-label','alt'].forEach(function(a){
+      var v = el.getAttribute(a); if (v === null) return;
+      var m = PT.exec(v), e = ATT[v] || (m && 'Point ' + m[1]);
+      if (e) attrs.push([el, a, v, e]);
+    });
+  });
+  function setLang(lang){
+    var en = lang === 'en';
+    els.forEach(function(el){ el.innerHTML = en ? el.getAttribute('data-en') : el._ko; });
+    attrs.forEach(function(x){ x[0].setAttribute(x[1], en ? x[3] : x[2]); });
+    document.documentElement.lang = en ? 'en' : 'ko';
+    document.title = en ? 'KAIST Hacking Email Drill Guide' : 'KAIST 해킹메일훈련 안내';
+    btn.textContent = en ? '한국어' : 'English';
+    btn.setAttribute('data-lang', lang);
+  }
+  btn.setAttribute('data-lang', 'ko');
+  btn.addEventListener('click', function(){ setLang(btn.getAttribute('data-lang') === 'en' ? 'ko' : 'en'); });
+  if (location.hash === '#en') setLang('en');   // guide_1.html#en 으로 열면 영문으로 시작
+})();
+</script>
+</body>
+</html>
