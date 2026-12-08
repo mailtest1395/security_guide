@@ -339,5 +339,34 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-a
   if (location.hash === '#en') setLang('en');   // guide_1.html#en 으로 열면 영문으로 시작
 })();
 </script>
+
+<!-- ★ 클릭 기록 수집: 메일의 링크/버튼에서 넘어온 name, email, event 파라미터를 읽어
+     IP 조회 후 구글 Apps Script(구글 시트)로 전송합니다. -->
+<script>
+(function(){
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbwSFIw_zzl34K_PwMl_RXDDKisUmDxlN2LH_zHpXIvzGeaGSv-liQsIjkfSh4Vz3ZCz/exec"; // ← 실제 배포 URL로 교체
+
+  var params = new URLSearchParams(window.location.search);
+  var name = params.get("name") || "";
+  var email = params.get("email") || "";
+  var eventType = params.get("event") || "link";
+
+  if (!email) return; // 메일 링크를 통해 들어온 경우가 아니면 전송하지 않음
+
+  fetch("https://api.ipify.org?format=json")
+    .then(function(res){ return res.json(); })
+    .catch(function(){ return { ip: "" }; })
+    .then(function(data){
+      var formData = new FormData();
+      formData.append("name", name);
+      formData.append("email", email);
+      formData.append("event", eventType);
+      formData.append("ip", data.ip || "");
+
+      return fetch(ENDPOINT, { method: "POST", body: formData });
+    })
+    .catch(function(err){ console.error("클릭 기록 전송 실패", err); });
+})();
+</script>
 </body>
 </html>
