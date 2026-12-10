@@ -10,14 +10,14 @@
 
 <style>
 :root{
-  --bg:#f2f5f8; --surface:#ffffff; --ink:#10263c; --muted:#56687a;
+  --bg:#c3d6ec; --bg2:#e3edf8; --surface:#ffffff; --ink:#10263c; --muted:#56687a;
   --line:#d9e1e8; --brand:#12395c; --brand-ink:#ffffff;
   --warn:#c4570a; --warn-bg:#fff1e5; --ok:#17695a; --ok-bg:#e3f4ef;
   --mark:#c4570a;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#0d1620; --surface:#15222f; --ink:#e8eef4; --muted:#9db0c1;
+    --bg:#050a12; --bg2:#0d1826; --surface:#15222f; --ink:#e8eef4; --muted:#9db0c1;
     --line:#26384a; --brand:#7fb6e6; --brand-ink:#0d1620;
     --warn:#ff9d5c; --warn-bg:#3a2415; --ok:#6fd1b8; --ok-bg:#12332c;
     --mark:#ff9d5c;
@@ -32,7 +32,7 @@
 @media (prefers-color-scheme:dark){.bg{opacity:.12}}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);
+body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2) 420px,var(--bg2));color:var(--ink);
   font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   line-height:1.7;font-size:16px;word-break:keep-all}
 a{color:inherit}
@@ -196,11 +196,11 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-a
   <div>
     <span class="pill" data-en="KAIST Hacking Email Drill">KAIST 해킹메일 훈련</span>
     <h1 data-en="This Email Is a Hacking Email Drill">본 메일은 해킹메일 훈련용 메일입니다</h1>
-    <p class="lead" data-en="This email, which appeared to be a login security notification from Dooray!, is not an actual hacking attempt. However, please take a minute to review the information below to understand what could have happened had it been a real malicious email, and how you can identify such attempts in the future.">Dooray! 로그인 보안 알림처럼 보였던 이 메일은 실제 해킹 메일이 아닙니다. 다만 실제 메일이었다면 어떤 일이 생길 수 있었는지, 다음에는 어떻게 알아챌 수 있는지 아래 내용을 1분만 확인해 주세요.</p>
+    <p class="lead" data-en="This email, which appeared to be a login security notification from Dooray!, <b style=&quot;color:var(--ok)&quot;>is not an actual hacking attempt</b>. However, please take a minute to review the information below to understand what could have happened had it been a real malicious email, and how you can identify such attempts in the future.">Dooray! 로그인 보안 알림처럼 보였던 이 메일은 <b style="color:var(--ok)">실제 해킹 메일이 아닙니다</b>. 다만 실제 메일이었다면 어떤 일이 생길 수 있었는지, 다음에는 어떻게 알아챌 수 있는지 아래 내용을 1분만 확인해 주세요.</p>
     <div class="facts">
-      <div class="fact"><b data-en="Situation">상황</b><span data-en="You clicked the &quot;Check Account Security&quot; button in a hacking drill email disguised as a Dooray! login security alert.">Dooray! 로그인 보안 알림으로 위장한 해킹메일훈련 메일의 "계정 보안 확인하기" 버튼을 눌렀습니다.</span></div>
-      <div class="fact"><b data-en="Impact">피해</b><span data-en="No actual malicious activity took place. No further action is required.">실제 악성 행위는 없었습니다. 별도 조치는 필요하지 않습니다.</span></div>
-      <div class="fact"><b data-en="Purpose">목적</b><span data-en="This drill is for improving response skills, not for evaluation or blame. The best response to a suspicious email is to delete it without opening it, or to report it.">평가나 문책이 아닌 대응 능력 향상입니다. 의심 메일은 열람하지 않고 삭제하시거나 신고하는 것이 가장 좋은 대응입니다.</span></div>
+      <div class="fact"><b data-en="Situation">상황</b><span data-en="You clicked the <b style=&quot;color:var(--warn)&quot;>&quot;Check Account Security&quot;</b> button in a hacking drill email disguised as a Dooray! login security alert.">Dooray! 로그인 보안 알림으로 위장한 해킹메일훈련 메일의 <b style="color:var(--warn)">"계정 보안 확인하기"</b> 버튼을 눌렀습니다.</span></div>
+      <div class="fact"><b data-en="Impact">피해</b><span data-en="<b style=&quot;color:var(--ok)&quot;>No actual malicious activity took place. No further action is required.</b>"><b style="color:var(--ok)">실제 악성 행위는 없었습니다. 별도 조치는 필요하지 않습니다.</b></span></div>
+      <div class="fact"><b data-en="Purpose">목적</b><span data-en="This drill is for <b style=&quot;color:var(--ok)&quot;>improving response skills, not for evaluation or blame</b>. The best response to a suspicious email is to <b style=&quot;color:var(--warn)&quot;>delete it without opening it, or to report it</b>.">평가나 문책이 아닌 <b style="color:var(--ok)">대응 능력 향상</b>입니다. 의심 메일은 <b style="color:var(--warn)">열람하지 않고 삭제하시거나 신고하는 것</b>이 가장 좋은 대응입니다.</span></div>
     </div>
   </div>
 
